@@ -1,5 +1,7 @@
 # Skills de discipline pour un agent qui opère une infrastructure
 
+*[English version: [README_EN.md](README_EN.md)]*
+
 *In English, briefly: seven Claude Code skills, written in French, each born from a
 dated incident where an AI agent operating servers produced a confident, wrong
 statement. Each skill is a protocol to apply before making that kind of statement
@@ -86,3 +88,30 @@ Deux licences, décidées le 05/09/2026 :
 - **CC BY 4.0** (`LICENSE-CONTENT`) couvre les sept documents de skill eux-mêmes :
   ce sont du texte, pas du code exécutable, et CC BY exige l'attribution — ce qui
   fait que la paternité nous revient explicitement, pas seulement implicitement.
+
+---
+
+## À propos de l'auteur
+
+Ces skills ont été écrits en administrant l'infrastructure d'un projet de
+coopération internationale.
+
+**Je suis actuellement ouvert aux opportunités.** Mon domaine est le financement
+européen et la coopération internationale : levée de fonds, économie du
+développement, développement territorial, internationalisation et relations
+internationales, montage et gestion de projets — en université, centre de
+recherche, établissement d'enseignement technique et professionnel, ONG, ou
+organisation publique comme privée. Côté programmes : Erasmus+ et Horizon
+Europe, et au-delà le GCF, le GEF et les agences des Nations unies. Les postes
+académiques m'intéressent tout autant (professeur, maître de conférences,
+enseignant-chercheur).
+
+Ce que j'apporte : un master en ingénierie et science des données, avec une
+pratique IA full-stack et DevOps ; une expertise de l'enseignement technique et
+professionnel et de l'enseignement supérieur ; une expérience d'**évaluateur et
+assesseur pour Horizon Europe et Erasmus+** ; un historique de rédaction de
+propositions en réponse à des appels ; un doctorat en agroalimentaire ; et un
+réseau actif d'établissements d'enseignement supérieur.
+
+Si quelque chose correspond — ou si vous connaissez quelqu'un que cela pourrait
+intéresser — écrivez à **jfvenier2@hotmail.com**. Transmettre compte aussi.

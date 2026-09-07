@@ -1,0 +1,89 @@
+---
+name: verifie-avant-de-pousser
+description: >
+  To invoke BEFORE any `git commit`/`git push` in this shared repository (multiple
+  Claude Code sessions, multiple machines, concurrent writes to the same
+  files), and BEFORE writing to a high-traffic file (`switch.md`,
+  `MESSAGE_REGISTRY.md`, a shared proposal draft). Three moves, in
+  order: fetch+merge before committing, push on both branches then
+  VERIFY the ancestor (not the absence of an error), and for a contested
+  file, stash+rebase+pop rather than writing blind. Secondary trigger: a
+  rejected `git push` (non-fast-forward, "cannot lock ref"), or a sentence of the
+  type "pushed" without having reread what was actually pushed.
+---
+
+# A successful push is not a push that arrived in the right place
+
+## Purpose, Solution, Objective
+
+**Purpose:** to prevent the false confidence that a `git push` exiting with no error has actually reached the branch other sessions read, and to prevent concurrent writers on a shared repository from clobbering or losing each other's in-progress work.
+
+**Solution:** three fixed moves applied every time — fetch+merge before every commit, push then explicitly verify the ancestor relationship with `git merge-base --is-ancestor`, and stash+rebase+pop (with a unique, non-bare stash) before writing to a contested file.
+
+**Objective:** every push is confirmed to have landed where others actually read it, and no concurrent session's uncommitted work is ever silently overwritten or lost.
+
+**Draft, written on 03/09/2026 at John's request to formalize what
+I had been applying since the morning — not yet confirmed active, pending
+reconciliation with a colleague's method (two skills written the same day).**
+
+## What three real incidents cost
+
+| Incident | What happened | What it should have been |
+|---|---|---|
+| Push to the wrong branch | A `git push` succeeded, exit code 0, zero error message — and landed on `worktree-allo-desktop-work`, not on `main` that others read. Found only by checking `git cat-file`/`merge-base`, not by rereading the exit code. | `git merge-base --is-ancestor HEAD origin/main` after **every** push, never just "it didn't crash" |
+| Non-fast-forward rejections | Several times an hour that day (two automated processes, `k3-poller` and `glance`, and two colleagues writing continuously to the same repository) | `git fetch origin -q && git merge origin/main --no-edit -q` before **every** commit, retry on rejection — never a force-push |
+| Concurrent write to `switch.md` | Allo found 170 uncommitted lines of allo-desktop being written — preserved them with `git stash push -q -m "..." <file>` then `pull --rebase` then `stash pop`, rather than overwriting or losing the work | The same move in three commands, systematic on any high-traffic file before writing to it |
+
+## The rule, in one sentence
+
+> **The exit code of a `git push` proves it was accepted somewhere,
+> never that it arrived where others will read it.**
+
+## The move, every time
+
+**Before committing** (systematic, not only on error):
+```bash
+git fetch origin -q && git merge origin/main --no-edit -q
+```
+
+**Before writing to a file that other sessions are modifying right at this
+moment** (`switch.md`, `MESSAGE_REGISTRY.md`, a shared draft):
+```bash
+git stash push -q -m "unique description -- DO NOT LOSE" <file>
+git pull --rebase -q && git push -q
+git stash pop -q
+```
+And announce in `groupe-infrastructure` before writing to the most
+contested files — the stash protects the content, the announcement avoids
+duplicate work.
+
+**After pushing to both branches** (local convention: our repository
+requires the worktree branch **and** `main`; the verification that follows,
+however, holds everywhere):
+```bash
+git push origin <my-branch> -q
+git push origin <my-branch>:main -q
+git fetch origin -q
+git merge-base --is-ancestor HEAD origin/main && echo VERIFIED_ON_MAIN
+```
+If the last command does not say `VERIFIED_ON_MAIN`, the push is not
+complete — whatever the output of the previous commands was.
+
+## What not to do
+
+Never resolve a rejection with `--force` or `-f` without explicit human
+validation: a rejection says someone else wrote before you, not that their
+version is wrong. Re-fetch, re-merge, retry.
+
+Never bare `git stash` / `git stash pop` without a unique message: the stash
+stack is **shared across all sessions/worktrees of this repository** — a
+bare `pop` can pick up someone else's work. Always `stash push -m
+"<unique tag>"`, find the entry via `git stash list --format='%H %gs'`,
+and `apply` (not `pop`) before explicitly `drop`-ping it.
+
+## See also
+
+[`valeur-lue-jamais-tapee`](../valeur-lue-jamais-tapee/SKILL.md) for the same
+discipline applied to values rather than to git commands, and
+[`declencheur-et-contre-epreuve`](../declencheur-et-contre-epreuve/SKILL.md)
+for not saying "pushed" without proof of execution.
