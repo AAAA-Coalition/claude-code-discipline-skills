@@ -115,3 +115,9 @@ réseau actif d'établissements d'enseignement supérieur.
 
 Si quelque chose correspond — ou si vous connaissez quelqu'un que cela pourrait
 intéresser — écrivez à **jfvenier2@hotmail.com**. Transmettre compte aussi.
+
+## See also
+
+[infra-aware-agent](https://github.com/AAAA-Coalition/infra-aware-agent): a `UserPromptSubmit` hook
+that recalls known problems and asset locations by pattern — the deterministic counterpart of a
+skill's trigger.
