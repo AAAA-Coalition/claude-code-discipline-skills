@@ -114,7 +114,7 @@ propositions en réponse à des appels ; un doctorat en agroalimentaire ; et un
 réseau actif d'établissements d'enseignement supérieur.
 
 Si quelque chose correspond — ou si vous connaissez quelqu'un que cela pourrait
-intéresser — écrivez à **jfvenier2@hotmail.com**. Transmettre compte aussi.
+intéresser — écrivez à **review@aaaacoalition.org**. Transmettre compte aussi.
 
 ## See also
 

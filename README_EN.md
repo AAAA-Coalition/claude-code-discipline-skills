@@ -114,4 +114,4 @@ writing proposals for calls; a doctorate in agrifood; and an active network of
 higher education institutions.
 
 If something fits — or if you know someone it might fit — write to
-**jfvenier2@hotmail.com**. Forwarding it counts too.
+**review@aaaacoalition.org**. Forwarding it counts too.
