@@ -22,7 +22,7 @@ description: >
 
 **Objective:** every push is confirmed to have landed where others actually read it, and no concurrent session's uncommitted work is ever silently overwritten or lost.
 
-**Draft, written on 03/09/2026 at John's request to formalize what
+**Draft, written on 03/09/2026 at the user's request to formalize what
 I had been applying since the morning — not yet confirmed active, pending
 reconciliation with a colleague's method (two skills written the same day).**
 
@@ -30,9 +30,9 @@ reconciliation with a colleague's method (two skills written the same day).**
 
 | Incident | What happened | What it should have been |
 |---|---|---|
-| Push to the wrong branch | A `git push` succeeded, exit code 0, zero error message — and landed on `worktree-allo-desktop-work`, not on `main` that others read. Found only by checking `git cat-file`/`merge-base`, not by rereading the exit code. | `git merge-base --is-ancestor HEAD origin/main` after **every** push, never just "it didn't crash" |
-| Non-fast-forward rejections | Several times an hour that day (two automated processes, `k3-poller` and `glance`, and two colleagues writing continuously to the same repository) | `git fetch origin -q && git merge origin/main --no-edit -q` before **every** commit, retry on rejection — never a force-push |
-| Concurrent write to `switch.md` | Allo found 170 uncommitted lines of allo-desktop being written — preserved them with `git stash push -q -m "..." <file>` then `pull --rebase` then `stash pop`, rather than overwriting or losing the work | The same move in three commands, systematic on any high-traffic file before writing to it |
+| Push to the wrong branch | A `git push` succeeded, exit code 0, zero error message — and landed on a desktop session's work branch, not on `main` that others read. Found only by checking `git cat-file`/`merge-base`, not by rereading the exit code. | `git merge-base --is-ancestor HEAD origin/main` after **every** push, never just "it didn't crash" |
+| Non-fast-forward rejections | Several times an hour that day (two automated processes, a poller and a dashboard, and two colleagues writing continuously to the same repository) | `git fetch origin -q && git merge origin/main --no-edit -q` before **every** commit, retry on rejection — never a force-push |
+| Concurrent write to `switch.md` | A session found 170 uncommitted lines of a desktop session being written — preserved them with `git stash push -q -m "..." <file>` then `pull --rebase` then `stash pop`, rather than overwriting or losing the work | The same move in three commands, systematic on any high-traffic file before writing to it |
 
 ## The rule, in one sentence
 
@@ -53,7 +53,7 @@ git stash push -q -m "unique description -- DO NOT LOSE" <file>
 git pull --rebase -q && git push -q
 git stash pop -q
 ```
-And announce in `groupe-infrastructure` before writing to the most
+And announce in the team channel before writing to the most
 contested files — the stash protects the content, the announcement avoids
 duplicate work.
 

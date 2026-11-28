@@ -14,7 +14,7 @@ description: >
 
 # Un push réussi n'est pas un push arrivé au bon endroit
 
-**Brouillon, écrit le 03/09/2026 à la demande de John pour formaliser ce que
+**Brouillon, écrit le 03/09/2026 à la demande de l'utilisateur pour formaliser ce que
 j'appliquais depuis le matin — pas encore confirmé actif, en attente d'être
 réconcilié avec la méthode d'une collègue (deux skills écrits le même jour).**
 
@@ -22,9 +22,9 @@ réconcilié avec la méthode d'une collègue (deux skills écrits le même jour
 
 | Incident | Ce qui s'est passé | Ce que ça aurait dû être |
 |---|---|---|
-| Push sur la mauvaise branche | Un `git push` a réussi, code de sortie 0, zéro message d'erreur — et a atterri sur `worktree-allo-desktop-work`, pas sur `main` que les autres lisent. Trouvé seulement en vérifiant `git cat-file`/`merge-base`, pas en relisant le code de sortie. | `git merge-base --is-ancestor HEAD origin/main` après **chaque** push, jamais juste "ça n'a pas planté" |
-| Rejets non-fast-forward | Plusieurs fois par heure ce jour-là (deux automates, `k3-poller` et `glance`, et deux collègues écrivent en continu sur le même dépôt) | `git fetch origin -q && git merge origin/main --no-edit -q` avant **chaque** commit, retry sur rejet -- jamais de force-push |
-| Écriture concurrente sur `switch.md` | Allo a trouvé 170 lignes non commitées d'allo-desktop en cours d'écriture — les a préservées avec `git stash push -q -m "..." <fichier>` puis `pull --rebase` puis `stash pop`, plutôt que d'écraser ou de perdre le travail | Le même geste en trois commandes, systématique sur tout fichier à fort trafic avant d'y écrire |
+| Push sur la mauvaise branche | Un `git push` a réussi, code de sortie 0, zéro message d'erreur — et a atterri sur la branche de travail d'une session de bureau, pas sur `main` que les autres lisent. Trouvé seulement en vérifiant `git cat-file`/`merge-base`, pas en relisant le code de sortie. | `git merge-base --is-ancestor HEAD origin/main` après **chaque** push, jamais juste "ça n'a pas planté" |
+| Rejets non-fast-forward | Plusieurs fois par heure ce jour-là (deux automates, un poller et un tableau de bord, et deux collègues écrivent en continu sur le même dépôt) | `git fetch origin -q && git merge origin/main --no-edit -q` avant **chaque** commit, retry sur rejet -- jamais de force-push |
+| Écriture concurrente sur `switch.md` | Une session a trouvé 170 lignes non commitées d'une session de bureau en cours d'écriture — les a préservées avec `git stash push -q -m "..." <fichier>` puis `pull --rebase` puis `stash pop`, plutôt que d'écraser ou de perdre le travail | Le même geste en trois commandes, systématique sur tout fichier à fort trafic avant d'y écrire |
 
 ## La règle, en une phrase
 
@@ -45,7 +45,7 @@ git stash push -q -m "description unique -- NE PAS PERDRE" <fichier>
 git pull --rebase -q && git push -q
 git stash pop -q
 ```
-Et annoncer dans `groupe-infrastructure` avant d'écrire sur les fichiers les
+Et annoncer dans le canal d'équipe avant d'écrire sur les fichiers les
 plus disputés — le stash protège le contenu, l'annonce évite le travail en
 double.
 
