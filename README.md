@@ -81,6 +81,42 @@ Les skills se renvoient les uns aux autres par des liens relatifs
 `skills/`, ces liens fonctionnent. Un skill ajouté en cours de session n'est pris en
 compte qu'à la session suivante.
 
+<!-- aaaa-os:bloc skills -->
+## Ajouté le 28/11/2026 : quatre skills et une mise à jour
+
+Le dépôt compte désormais **onze** skills, et non plus sept : les quatre
+ci-dessous ont été écrits entre le 11 et le 17 octobre 2026, génériqués de la
+même façon que les sept premiers, et publiés avec leur traduction anglaise.
+
+| Skill | Le moment où il s'applique | L'incident qui l'a fait naître |
+|---|---|---|
+| `eprouver-l-instrument` | avant de publier un **chiffre** ou une conclusion positive rendus par un outil | 11/10 : cinq instruments maison ont rendu des chiffres faux sans jamais échouer ; un auditeur a planté 17 défauts dans mes contrôles, 15 sont passés au vert |
+| `chercher-avant-de-construire` | avant de coder contre une source externe, et au **deuxième** essai d'une URL devinée | 17/10 : quinze requêtes à l'aveugle pour trois réponses publiées, et 2 500 appels d'API prévus remplacés par un seul fichier de 37 Mo |
+| `chercher-le-standard-avant-de-definir` | avant de **définir** un format, un schéma, un gabarit, un protocole ou un vocabulaire | 11-12/10 : A2A (standard Linux Foundation) et le Partner Identification Form d'Erasmus+ ont failli être réinventés ; 157 formulaires remplis dormaient dans nos sauvegardes |
+| `verifier-un-document-livre` | avant de dire qu'un livrable est complet, fidèle, ou qu'il lui manque quelque chose | 16/10 : sept mesures fausses en une matinée, toutes conclues depuis un motif au lieu de lire le passage |
+
+`verifie-avant-de-pousser` reçoit une section datée du 07/10/2026 :
+`git push --dry-run` n'est pas un test d'écriture (GitHub rendait 500 à la
+réception des objets pendant que le dry-run et la page de statut étaient au
+vert), valider un en-tête YAML avant `git add`, et vérifier qu'un collègue n'a
+pas déjà poussé le même chemin.
+
+Un test, `check_skills.py` (bibliothèque standard seule), vérifie que chaque
+skill a ses deux fichiers de langue, un en-tête dont le `name` égale le nom du
+répertoire, et une `description` non vide ; il prouve d'abord qu'il sait
+échouer sur des skills défectueux plantés. Le lancer par
+`python -I check_skills.py`.
+
+**Antériorité.** Le format skill est celui d'Anthropic : voir la
+[documentation Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
+et la collection publique [anthropics/skills](https://github.com/anthropics/skills).
+Ce sont surtout des skills de **tâche** — produire un document, utiliser un
+outil, suivre une procédure. L'apport d'ici est autre : ce sont des skills de
+**discipline et de vérification**, chacun né d'un incident daté où un agent a
+affirmé quelque chose de faux avec aplomb, et chacun déclenché au moment qui
+précède la même affirmation.
+<!-- /aaaa-os:bloc skills -->
+
 ## Licence
 
 Deux licences, décidées le 05/09/2026 :

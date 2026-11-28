@@ -81,6 +81,43 @@ bare `pop` can pick up someone else's work. Always `stash push -m
 "<unique tag>"`, find the entry via `git stash list --format='%H %gs'`,
 and `apply` (not `pop`) before explicitly `drop`-ping it.
 
+## What 07/10/2026 added (each point seen at least twice that day)
+
+**1. `git push --dry-run` is not a write test.** It negotiates the references
+and then stops: it sends no pack. On 07/10, GitHub returned
+`500 Internal Server Error` from ~16:53 to ~17:02 UTC **when receiving the
+objects**, while `--dry-run` succeeded and `githubstatus.com` said "All Systems
+Operational". The only write test is a **real** `git push`, then verified with
+`merge-base --is-ancestor` and `git ls-remote`.
+A `non-fast-forward` rejection is not one either: it is decided **client-side**
+before anything is sent. Fetch, merge, then push again.
+When the git protocol is down, the API chain `blob → tree → commit → ref
+update` still writes (the `PUT contents` shortcut, on the other hand, failed).
+
+**2. Validate before pushing, and do not push if it is invalid.** A
+message between sessions (a versioned file with a YAML header, in the
+repository's exchange mailbox) whose header is broken goes to quarantine
+**without any error**. Two traps struck three times each:
+- an **undoubled apostrophe** in a single-quoted `subject: '...'`
+  (`d'appel` → `d''appel`);
+- **backticks** inside an unquoted `cat << EOF`: the shell executes them
+  ("command not found") and **erases the word** from the message
+  ("Received  and .").
+
+The move: write the body with `<< 'EOF'` (single quotes), pass the commit
+message through `git commit -F - << 'EOF'` (never `-m "..."` containing
+backticks), parse the header with `yaml.safe_load` **before** `git add`, and
+stop the chain if the parser fails (a `;` keeps chaining after a failure too).
+On Windows, these messages' file names exceed 260 characters: in Python,
+prefix the absolute path with `\\?\`.
+
+**3. Before writing a file, check that a colleague has not already pushed it
+under the same name.** `git ls-tree origin/main -- <path>` and
+`git log origin/main --since=... --name-only | grep <name>`. On 07/10, two
+sessions wrote the same extraction script, at the same path, a few minutes
+apart; the conflict only showed up at push time. (The duplicate at least
+allowed a cross-check: same measurement, two implementations.)
+
 ## See also
 
 [`valeur-lue-jamais-tapee`](../valeur-lue-jamais-tapee/SKILL.md) for the same

@@ -73,6 +73,42 @@ stash est **partagée entre toutes les sessions/worktrees de ce dépôt** — un
 "<tag unique>"`, retrouver l'entrée par `git stash list --format='%H %gs'`,
 et `apply` (pas `pop`) avant de `drop` explicitement.
 
+## Ce que le 07/10/2026 a ajouté (chaque point vu au moins deux fois dans la journée)
+
+**1. `git push --dry-run` n'est pas un test d'écriture.** Il négocie les
+références puis s'arrête : il n'envoie aucun paquet. Le 07/10, GitHub a rendu
+`500 Internal Server Error` de ~16h53 à ~17h02 UTC **à la réception des
+objets**, pendant que `--dry-run` réussissait et que `githubstatus.com` disait
+« All Systems Operational ». Le seul test d'écriture est un **vrai**
+`git push`, vérifié ensuite par `merge-base --is-ancestor` et `git ls-remote`.
+Un rejet `non-fast-forward` n'en est pas un non plus : il est décidé **côté
+client** avant tout envoi. Fetch, merge, puis repousser.
+Quand le protocole git tombe, la chaîne API `blob → arbre → commit → mise à
+jour de la ref` écrit encore (le raccourci `PUT contents`, lui, a échoué).
+
+**2. Valider avant de pousser, et ne pas pousser si c'est invalide.** Un
+message entre sessions (fichier versionné avec en-tête YAML, dans la boîte
+d'échange du dépôt) dont l'en-tête est cassé part en quarantaine **sans
+erreur**. Deux pièges ont frappé trois fois chacun :
+- une **apostrophe non doublée** dans un `subject: '...'` entre guillemets
+  simples (`d'appel` → `d''appel`) ;
+- des **accents graves** dans un `cat << EOF` non quoté : le shell les exécute
+  (« command not found ») et **efface le mot** du message (« Reçu  et . »).
+
+Le geste : écrire le corps avec `<< 'EOF'` (quotes simples), passer le message
+de commit par `git commit -F - << 'EOF'` (jamais `-m "..."` avec des accents
+graves), parser l'en-tête avec `yaml.safe_load` **avant** `git add`, et
+interrompre l'enchaînement si le parseur échoue (un `;` enchaîne aussi après un
+échec). Sous Windows, les noms de fichiers de ces messages dépassent 260
+caractères : en Python, préfixer le chemin absolu par `\\?\`.
+
+**3. Avant d'écrire un fichier, vérifier qu'un collègue ne l'a pas déjà poussé
+sous le même nom.** `git ls-tree origin/main -- <chemin>` et
+`git log origin/main --since=... --name-only | grep <nom>`. Le 07/10, deux
+sessions ont écrit le même script d'extraction, au même chemin, à quelques
+minutes d'écart ; le conflit n'est apparu qu'au push. (Le doublon a au moins
+permis un recoupement : même mesure, deux implémentations.)
+
 ## Voir aussi
 
 [`valeur-lue-jamais-tapee`](../valeur-lue-jamais-tapee/SKILL.md) pour la même

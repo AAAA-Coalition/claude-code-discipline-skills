@@ -82,6 +82,40 @@ The skill bodies exist in French (`SKILL.md`) and in English (`SKILL_EN.md`).
 The French version is the original — where a translation had to choose between
 two readings, the French text is the one that holds.
 
+<!-- aaaa-os:bloc skills -->
+## Added on 28/11/2026: four skills and an update
+
+The repository now holds **eleven** skills, not seven: the four below were
+written between 11 and 17 October 2026, genericised the same way as the first
+seven, and published with their English translation.
+
+| Skill | When it applies | The incident that produced it |
+|---|---|---|
+| `eprouver-l-instrument` | before publishing a **number** or positive conclusion a tool returned | 11/10: five home-made instruments returned wrong numbers without ever failing; an auditor planted 17 defects in my checks and 15 passed green |
+| `chercher-avant-de-construire` | before coding against an external source, and on the **second** guess of a URL | 17/10: fifteen blind requests for three published answers, and 2,500 planned API calls replaced by one 37 MB bulk file |
+| `chercher-le-standard-avant-de-definir` | before **defining** a format, schema, template, protocol or vocabulary | 11-12/10: A2A (a Linux Foundation standard) and the Erasmus+ Partner Identification Form nearly reinvented; 157 filled-in forms were already in our backups |
+| `verifier-un-document-livre` | before calling a deliverable complete, faithful, or missing something | 16/10: seven false measurements in one morning, all concluded from a pattern instead of reading the passage |
+
+`verifie-avant-de-pousser` gains a section dated 07/10/2026: `git push
+--dry-run` is not a write test (GitHub returned 500 on object upload while the
+dry run and the status page were green), validate a YAML header before
+`git add`, and check that a colleague has not already pushed the same path.
+
+A test, `check_skills.py` (standard library only), checks that every skill has
+both language files, a front matter whose `name` matches its directory, and a
+non-empty `description`; it first proves it can fail on planted bad skills.
+Run it with `python -I check_skills.py`.
+
+**Prior art.** Skills as a format are Anthropic's: see the
+[Agent Skills documentation](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
+and the public collection [anthropics/skills](https://github.com/anthropics/skills).
+Those are mostly **task** skills — how to produce a document, use a tool, follow
+a workflow. The delta here is different: these are **discipline and
+verification** skills, each born from a dated incident in which an agent
+produced a confident, wrong statement, and each triggered by the moment just
+before that statement is made again.
+<!-- /aaaa-os:bloc skills -->
+
 ## Licence
 
 Two licences, decided on 5 September 2026:
