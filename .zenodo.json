@@ -1,0 +1,35 @@
+{
+  "title": "Claude Code discipline skills: stop an LLM agent asserting what it has not measured",
+  "upload_type": "software",
+  "description": "<p>Seven Claude Code skills that stop an LLM agent asserting what it has not measured. Each born from a dated production incident: false negatives, mute-service misdiagnoses, a fix that missed the running copy, hand-typed timestamps, a dashboard nobody called. Triggers, protocols, counter-tests. Docs in French. Code and structured artefacts under the MIT License; prose documents under CC BY 4.0 (see LICENSE and LICENSE-CONTENT).</p><p>Source: <a href=\"https://github.com/AAAA-Coalition/claude-code-discipline-skills\">https://github.com/AAAA-Coalition/claude-code-discipline-skills</a></p>",
+  "creators": [
+    {
+      "name": "AAAA Coalition"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "devops",
+    "guardrails",
+    "hallucination",
+    "incident-response",
+    "observability",
+    "postmortem",
+    "prompt-engineering",
+    "reliability",
+    "sre"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/AAAA-Coalition/claude-code-discipline-skills",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}
