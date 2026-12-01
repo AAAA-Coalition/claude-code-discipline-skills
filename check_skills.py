@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Check every skill directory of this repository (standard library only).
 
-For each directory that contains a SKILL.md or a SKILL_EN.md:
-  - both SKILL.md (French) and SKILL_EN.md (English) must exist;
-  - each must open with a YAML front matter block (--- ... ---);
+For each directory that contains a SKILL.md, SKILL_EN.md or SKILL_FR.md:
+  - SKILL.md (the file Claude Code loads) must exist, with at least one
+    translation beside it: SKILL_EN.md (English, when SKILL.md is French)
+    or SKILL_FR.md (French, when SKILL.md is English);
+  - each file present must open with a YAML front matter block (--- ... ---);
   - its `name` must equal the directory name;
   - its `description` must be non-empty (plain, quoted, or folded `>` / `|`).
 
@@ -19,7 +21,9 @@ import os
 import sys
 import tempfile
 
-LANG_FILES = ("SKILL.md", "SKILL_EN.md")
+MAIN_FILE = "SKILL.md"
+TRANSLATIONS = ("SKILL_EN.md", "SKILL_FR.md")
+LANG_FILES = (MAIN_FILE,) + TRANSLATIONS
 
 
 def parse_front_matter(text):
@@ -63,11 +67,14 @@ def check(root):
     errors, count = [], 0
     for name, path in skill_dirs(root):
         count += 1
+        if not os.path.isfile(os.path.join(path, MAIN_FILE)):
+            errors.append(name + "/" + MAIN_FILE + ": missing")
+        if not any(os.path.isfile(os.path.join(path, f)) for f in TRANSLATIONS):
+            errors.append(name + ": no translation (" + " or ".join(TRANSLATIONS) + ")")
         for fname in LANG_FILES:
             fpath = os.path.join(path, fname)
             label = name + "/" + fname
             if not os.path.isfile(fpath):
-                errors.append(label + ": missing")
                 continue
             with open(fpath, encoding="utf-8") as fh:
                 fm = parse_front_matter(fh.read())
@@ -91,16 +98,20 @@ def self_check():
     good = "---\nname: {n}\ndescription: >\n  Trigger text.\n---\n\n# Body\n"
     mutations = {
         "wrong-name": {f: good.format(n="other-name") for f in LANG_FILES},
-        "missing-en": {"SKILL.md": good.format(n="missing-en")},
+        "missing-translation": {"SKILL.md": good.format(n="missing-translation")},
+        "missing-main": {"SKILL_FR.md": good.format(n="missing-main")},
+        "bad-fr-name": {"SKILL.md": good.format(n="bad-fr-name"), "SKILL_FR.md": good.format(n="x")},
         "empty-desc": {f: "---\nname: empty-desc\ndescription: >\n---\n" for f in LANG_FILES},
         "no-front-matter": {f: "# just a title\n" for f in LANG_FILES},
     }
     with tempfile.TemporaryDirectory() as tmp:
         healthy = os.path.join(tmp, "healthy")
-        for f in LANG_FILES:
+        for f in ("SKILL.md", "SKILL_EN.md"):
             _write(healthy, "ok-skill", f, good.format(n="ok-skill"))
+        for f in ("SKILL.md", "SKILL_FR.md"):
+            _write(healthy, "ok-skill-en", f, good.format(n="ok-skill-en"))
         count, errs = check(healthy)
-        if count != 1 or errs:
+        if count != 2 or errs:
             return "healthy skill rejected: %r" % errs
         for skill, files in mutations.items():
             root = os.path.join(tmp, skill)
@@ -118,7 +129,7 @@ def main():
     if problem:
         print("SELF-CHECK FAILED, no verdict: " + problem)
         return 2
-    print("self-check: 1 healthy skill passed, 4 planted defects detected")
+    print("self-check: 2 healthy skills passed, 6 planted defects detected")
     count, errors = check(root)
     if count == 0:
         print("NOT MEASURABLE: no skill directory found under " + root)
