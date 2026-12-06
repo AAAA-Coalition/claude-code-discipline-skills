@@ -81,8 +81,6 @@ picked up in the next session.
 The skill bodies exist in French (`SKILL.md`) and in English (`SKILL_EN.md`).
 Exception: `verifier-avant-affirmer/SKILL.md` is a generic English version (the file Claude Code
 loads), with the French original in `SKILL_FR.md` and its own CC BY 4.0 `LICENSE` in the folder.
-Exception: `verifier-avant-affirmer/SKILL.md` is a generic English version (the file Claude Code
-loads), with the French original in `SKILL_FR.md` and its own CC BY 4.0 `LICENSE` in the folder.
 The French version is the original — where a translation had to choose between
 two readings, the French text is the one that holds.
 
