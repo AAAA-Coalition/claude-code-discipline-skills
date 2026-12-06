@@ -8,7 +8,7 @@ description: >-
   any number produced by a scan, count or probe. Use it as soon as you are
   about to write an absence, an incapacity, a "done" status or a figure,
   even when it is only one sentence in a report about something else.
-  Requires two independent instruments, the whole scope, no truncation, a
+  Requires two independent instruments, the whole scope, the full output, a
   planted witness for every number, a phrasing that states the measurement
   and its scope, and a proof command for every "done".
 ---
@@ -76,10 +76,10 @@ for H in host-a host-b; do ssh "$H" '<command>'; done   # your own SSH aliases
 Typical failure: "the archiver isn't running anywhere" -- only one server was
 searched; it ran every 15 minutes on the other one, exit code 0.
 
-### 3. No truncation
+### 3. Read the full output
 
 Never put `head` (or a result limit) on a command from which you are about
-to conclude an absence. **Count first, truncate after.** Use a broad glob and
+to conclude an absence. **Count first, shorten afterwards.** Use a broad glob and
 filter, never a narrow glob that assumes the name of what you are looking
 for.
 
@@ -93,10 +93,10 @@ whose answer you already know and check that the instrument finds it.** If it
 does not, the instrument is wrong, not the world.
 
 ```bash
-# the scanner must flag this file; if it does not, its count proves nothing
-printf 'CANARY_PASSWORD=x\nCANARY_TOKEN=ghp_%s\n' "$(printf 'A%.0s' {1..36})" > /tmp/witness.$$
-my-scanner /tmp/witness.$$ || { echo "BLIND INSTRUMENT -- do not publish the number"; exit 1; }
-rm -f /tmp/witness.$$
+# the scanner must flag this input; if it does not, its count proves nothing.
+# The witness goes through standard input: no temporary file to create or clean up.
+printf 'CANARY_PASSWORD=x\nCANARY_TOKEN=ghp_%s\n' "$(printf 'A%.0s' {1..36})" \
+  | my-scanner - || { echo "BLIND INSTRUMENT -- do not publish the number"; exit 1; }
 ```
 
 Plant witnesses **in both directions**: a case that must be found and a case
@@ -192,5 +192,3 @@ It does not eliminate measurement errors; it makes them **costly to
 ignore**. The goal is not zero errors but that none survives the day without
 being written down where others can see it -- for example in an "errors made
 today" section of an end-of-day report.
-
-A French version of this skill is in `SKILL_FR.md`.

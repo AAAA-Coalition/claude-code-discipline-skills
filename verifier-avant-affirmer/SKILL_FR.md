@@ -120,9 +120,9 @@ le monde.
 
 ```bash
 # le motif doit trouver ceci ; s'il ne le trouve pas, il ne prouve rien
-printf 'CANARI_PASSWORD=x\nCANARI_TOKEN=ghp_%s\n' "$(printf 'A%.0s' {1..36})" > /tmp/temoin.$$
-<mon-balayage> /tmp/temoin.$$ || { echo "SONDE AVEUGLE -- ne pas publier le chiffre"; exit 1; }
-rm -f /tmp/temoin.$$
+# le temoin passe par l'entree standard : aucun fichier temporaire a creer ni a effacer
+printf 'CANARI_PASSWORD=x\nCANARI_TOKEN=ghp_%s\n' "$(printf 'A%.0s' {1..36})" \
+  | <mon-balayage> - || { echo "SONDE AVEUGLE -- ne pas publier le chiffre"; exit 1; }
 ```
 
 Le seul instrument à moi qui n'ait **jamais** menti est `garde-fou-publication.py`,
