@@ -98,6 +98,12 @@ seven, and published with their English translation.
 | `chercher-le-standard-avant-de-definir` | before **defining** a format, schema, template, protocol or vocabulary | 11-12/10: A2A (a Linux Foundation standard) and the Erasmus+ Partner Identification Form nearly reinvented; 157 filled-in forms were already in our backups |
 | `verifier-un-document-livre` | before calling a deliverable complete, faithful, or missing something | 16/10: seven false measurements in one morning, all concluded from a pattern instead of reading the passage |
 
+A **twelfth** skill, added on 28/12/2026, with its English translation:
+
+| Skill | When it applies | The incident that produced it |
+|---|---|---|
+| `paralleliser-un-outil-mono-utilisateur` | before running several instances of a tool written for a single user (senders, agents on one clone, jobs in one folder) | 28/12: going from one to three e-mail senders; one swapped body (temp file stamped to the second), six lost accents (PowerShell 5.1 piping ASCII), a false zero, colliding fetches, a check reading a stale copy |
+
 `verifie-avant-de-pousser` gains a section dated 07/10/2026: `git push
 --dry-run` is not a write test (GitHub returned 500 on object upload while the
 dry run and the status page were green), validate a YAML header before

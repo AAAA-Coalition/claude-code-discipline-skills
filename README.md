@@ -95,6 +95,12 @@ même façon que les sept premiers, et publiés avec leur traduction anglaise.
 | `chercher-le-standard-avant-de-definir` | avant de **définir** un format, un schéma, un gabarit, un protocole ou un vocabulaire | 11-12/10 : A2A (standard Linux Foundation) et le Partner Identification Form d'Erasmus+ ont failli être réinventés ; 157 formulaires remplis dormaient dans nos sauvegardes |
 | `verifier-un-document-livre` | avant de dire qu'un livrable est complet, fidèle, ou qu'il lui manque quelque chose | 16/10 : sept mesures fausses en une matinée, toutes conclues depuis un motif au lieu de lire le passage |
 
+Un **douzième** skill, ajouté le 28/12/2026, avec sa traduction anglaise :
+
+| Skill | Le moment où il s'applique | L'incident qui l'a fait naître |
+|---|---|---|
+| `paralleliser-un-outil-mono-utilisateur` | avant de lancer plusieurs instances d'un outil écrit pour un seul utilisateur (expéditeurs, agents sur un même clone, tâches dans un même dossier) | 28/12 : passage de un à trois expéditeurs de courriels ; un corps échangé (fichier temporaire à la seconde), six accents perdus (tuyau PowerShell 5.1 en ASCII), un faux zéro, des fetch en collision, un contrôle lu sur une copie en retard |
+
 `verifie-avant-de-pousser` reçoit une section datée du 07/10/2026 :
 `git push --dry-run` n'est pas un test d'écriture (GitHub rendait 500 à la
 réception des objets pendant que le dry-run et la page de statut étaient au
